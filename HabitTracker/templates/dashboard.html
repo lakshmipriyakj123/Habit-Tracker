@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · Habit Tracker{% endblock %}
+
+{% block body %}
+<div class="dot-pattern"></div>
+
+<div class="page">
+
+  <div class="topbar">
+    <div class="brand">🌿 Habit Tracker <span class="sparkle">✦</span></div>
+    <div class="topbar-right">
+      <span>Hi, {{ username }}</span>
+      <a href="{{ url_for('logout') }}">Log out</a>
+    </div>
+  </div>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="flash flash-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <!-- Overview -->
+  <div class="card">
+    <h2>Overview <span class="sparkle">✦</span></h2>
+    <div class="overview-grid">
+      <div class="stat-box">
+        <span class="value">{{ overall_percentage }}%</span>
+        <span class="label">Overall Completion</span>
+      </div>
+      <div class="stat-box">
+        <span class="value">{{ completed_today_count }}</span>
+        <span class="label">Completed Today</span>
+      </div>
+      <div class="stat-box">
+        <span class="value">{{ pending_today_count }}</span>
+        <span class="label">Pending Today</span>
+      </div>
+    </div>
+    <a class="btn btn-secondary btn-small" style="display:inline-block; margin-top:12px; text-decoration:none;" href="{{ url_for('export_csv') }}">⬇ Export CSV</a>
+  </div>
+
+  <!-- Add habit -->
+  <div class="card">
+    <h2>Add a New Habit</h2>
+    <form method="POST" action="{{ url_for('add_habit') }}" class="form-row">
+      <input type="text" name="name" placeholder="e.g. Drink 2L Water" maxlength="100" required>
+      <button type="submit">Add</button>
+    </form>
+  </div>
+
+  <!-- Habit list -->
+  <div class="card">
+    <h2>Your Habits</h2>
+    <div class="habit-list">
+      {% if habits|length == 0 %}
+        <p class="empty-state">No habits yet. Add one above to get started <span class="sparkle">✦</span></p>
+      {% endif %}
+      {% for habit in habits %}
+        <div class="habit-item {% if habit.completed_today %}done{% endif %}">
+          <div class="habit-info">
+            <h3>{{ habit.name }}</h3>
+            <div class="habit-meta">
+              <span class="cross"></span>
+              🔥 {{ habit.streak }} day{{ '' if habit.streak == 1 else 's' }} streak &nbsp;•&nbsp; ✅ {{ habit.completion_percentage }}%
+            </div>
+          </div>
+          <div class="habit-actions">
+            {% if habit.completed_today %}
+              <span class="badge-done">Done ✓</span>
+            {% else %}
+              <form method="POST" action="{{ url_for('complete_habit', habit_id=habit.id) }}">
+                <button type="submit" class="btn-small">Mark Done</button>
+              </form>
+            {% endif %}
+            <form method="POST" action="{{ url_for('delete_habit', habit_id=habit.id) }}">
+              <button type="submit" class="btn-danger">Delete</button>
+            </form>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Weekly summary -->
+  <div class="card">
+    <h2>Weekly Summary <span class="sparkle">✦</span></h2>
+    {% if weekly_summary|length == 0 %}
+      <p class="empty-state">No data yet.</p>
+    {% else %}
+      {% for row in weekly_summary %}
+        <div class="weekly-row">
+          <span class="weekly-name">{{ row.habit }}</span>
+          <div class="week-bar-bg">
+            <div class="week-bar-fill" style="width: {{ row.percentage }}%;"></div>
+          </div>
+          <span class="weekly-count">{{ row.completed_days }}/{{ row.total_days }}</span>
+        </div>
+      {% endfor %}
+    {% endif %}
+  </div>
+
+  <footer>
+    Built with Python (Flask) + SQLite. No JavaScript — every action here is a plain HTML form.
+  </footer>
+
+</div>
+{% endblock %}

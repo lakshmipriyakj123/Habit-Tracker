@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Log In · Habit Tracker{% endblock %}
+
+{% block body %}
+<div class="auth-shell">
+  <div class="auth-card">
+    <h1>🌿 Habit Tracker</h1>
+    <p class="auth-sub">Welcome back. Let's keep the streak going <span class="sparkle">✦</span></p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('login') }}">
+      <div class="field">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" placeholder="your username" required autofocus>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="••••••••" required>
+      </div>
+      <button type="submit">Log In</button>
+    </form>
+
+    <p class="auth-footer">
+      New here? <a href="{{ url_for('register') }}">Create an account</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

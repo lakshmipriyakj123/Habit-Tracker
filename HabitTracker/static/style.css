@@ -1,0 +1,492 @@
+/* ==========================================================================
+   Habit Tracker — Pinterest-inspired, minimal & premium styling
+   Pure CSS only. No JavaScript is used anywhere in this project.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #F7F6F2;
+  --primary: #6B8E6E;
+  --primary-dark: #55755A;
+  --secondary: #A8C3A0;
+  --accent: #D6A77A;
+  --card: #FFFFFF;
+  --text: #2D2D2D;
+  --text-soft: #6f6f6a;
+  --border-soft: rgba(45, 45, 45, 0.07);
+  --shadow-soft: 0 10px 30px rgba(45, 45, 45, 0.07);
+  --shadow-hover: 0 14px 36px rgba(45, 45, 45, 0.10);
+  --radius: 22px;
+  --radius-sm: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  position: relative;
+  overflow-x: hidden;
+}
+
+h1, h2, h3 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------
+   Decorative soft gradient blobs, fixed in the background.
+   Purely decorative, no interactivity, no JS.
+   -------------------------------------------------------------------- */
+.blob {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(60px);
+  z-index: 0;
+  opacity: 0.55;
+  pointer-events: none;
+}
+.blob-1 {
+  width: 420px; height: 420px;
+  top: -140px; left: -120px;
+  background: radial-gradient(circle at 30% 30%, var(--secondary), transparent 70%);
+}
+.blob-2 {
+  width: 380px; height: 380px;
+  bottom: -160px; right: -100px;
+  background: radial-gradient(circle at 60% 40%, var(--accent), transparent 70%);
+  opacity: 0.35;
+}
+.blob-3 {
+  width: 260px; height: 260px;
+  top: 40%; right: 8%;
+  background: radial-gradient(circle, var(--primary), transparent 70%);
+  opacity: 0.18;
+}
+
+/* Light dot-pattern texture strip behind the page header */
+.dot-pattern {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 260px;
+  background-image: radial-gradient(var(--primary) 1px, transparent 1px);
+  background-size: 22px 22px;
+  opacity: 0.06;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Tiny outlined sparkle stars used as decoration near headings */
+.sparkle {
+  display: inline-block;
+  font-size: 0.7em;
+  color: var(--accent);
+  vertical-align: middle;
+  margin: 0 4px;
+}
+
+/* Tiny outlined cross used as a decorative bullet */
+.cross {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  position: relative;
+  margin-right: 8px;
+  opacity: 0.8;
+}
+.cross::before, .cross::after {
+  content: "";
+  position: absolute;
+  background: var(--primary);
+}
+.cross::before { width: 100%; height: 1.5px; top: 50%; left: 0; transform: translateY(-50%); }
+.cross::after  { height: 100%; width: 1.5px; left: 50%; top: 0; transform: translateX(-50%); }
+
+/* --------------------------------------------------------------------
+   Page shell
+   -------------------------------------------------------------------- */
+.page {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 20px 70px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Fraunces', serif;
+  font-size: 1.3rem;
+  color: var(--primary-dark);
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.9rem;
+  color: var(--text-soft);
+}
+
+.topbar-right a {
+  color: var(--primary-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+.topbar-right a:hover { text-decoration: underline; }
+
+/* --------------------------------------------------------------------
+   Cards
+   -------------------------------------------------------------------- */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+  padding: 26px 28px;
+  margin-bottom: 22px;
+  position: relative;
+}
+
+.card h2 {
+  font-size: 1.15rem;
+  margin-bottom: 16px;
+}
+
+/* --------------------------------------------------------------------
+   Overview stat boxes
+   -------------------------------------------------------------------- */
+.overview-grid {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 6px;
+}
+
+.stat-box {
+  flex: 1;
+  background: linear-gradient(160deg, #eef4ec, #ffffff);
+  border-radius: var(--radius-sm);
+  padding: 18px 10px;
+  text-align: center;
+}
+
+.stat-box .value {
+  display: block;
+  font-family: 'Fraunces', serif;
+  font-size: 1.8rem;
+  color: var(--primary-dark);
+}
+
+.stat-box .label {
+  font-size: 0.78rem;
+  color: var(--text-soft);
+}
+
+/* --------------------------------------------------------------------
+   Forms (all plain HTML forms, no JS validation - Flask handles it)
+   -------------------------------------------------------------------- */
+.form-row {
+  display: flex;
+  gap: 10px;
+}
+
+input[type="text"],
+input[type="password"] {
+  flex: 1;
+  padding: 12px 16px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  font-family: inherit;
+  background: #fbfbf9;
+  color: var(--text);
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+  outline: 2px solid var(--secondary);
+  outline-offset: 1px;
+  background: white;
+}
+
+label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-soft);
+  margin-bottom: 6px;
+}
+
+.field {
+  margin-bottom: 16px;
+}
+
+button, .btn {
+  font-family: inherit;
+  border: none;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  padding: 12px 20px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  background: var(--primary);
+  color: white;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+button:hover, .btn:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: white;
+  color: var(--primary-dark);
+  border: 1px solid var(--secondary);
+}
+
+.btn-accent {
+  background: var(--accent);
+}
+
+.btn-danger {
+  background: white;
+  color: #b5563b;
+  border: 1px solid #e3c3ad;
+  padding: 8px 14px;
+  font-size: 0.85rem;
+}
+
+.btn-small {
+  padding: 8px 16px;
+  font-size: 0.85rem;
+}
+
+/* --------------------------------------------------------------------
+   Flash messages (rendered server-side, no JS timers)
+   -------------------------------------------------------------------- */
+.flash {
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  font-size: 0.92rem;
+}
+.flash-error   { background: #fbeae6; color: #a3462c; }
+.flash-success { background: #eaf3e8; color: var(--primary-dark); }
+.flash-info    { background: #f1f1ec; color: var(--text-soft); }
+.flash-quote   {
+  background: #fdf3e7;
+  color: #8a5a2b;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  border: 1px dashed var(--accent);
+}
+
+/* --------------------------------------------------------------------
+   Habit list
+   -------------------------------------------------------------------- */
+.habit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.habit-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+  background: #fdfdfb;
+}
+
+.habit-item.done {
+  background: #eef5ec;
+  border-color: var(--secondary);
+}
+
+.habit-info h3 {
+  font-size: 1rem;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.habit-meta {
+  font-size: 0.82rem;
+  color: var(--text-soft);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.habit-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.habit-actions form { display: inline; }
+
+.badge-done {
+  background: var(--primary);
+  color: white;
+  border: none;
+  cursor: default;
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  padding: 20px 0;
+}
+
+/* --------------------------------------------------------------------
+   Weekly summary bars
+   -------------------------------------------------------------------- */
+.weekly-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+.weekly-row:last-child { border-bottom: none; }
+
+.weekly-name {
+  flex: 0 0 130px;
+  font-size: 0.88rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.week-bar-bg {
+  flex: 1;
+  background: #eef0ea;
+  border-radius: 8px;
+  height: 9px;
+  overflow: hidden;
+}
+
+.week-bar-fill {
+  background: linear-gradient(90deg, var(--secondary), var(--primary));
+  height: 100%;
+  border-radius: 8px;
+}
+
+.weekly-count {
+  flex: 0 0 60px;
+  text-align: right;
+  font-size: 0.82rem;
+  color: var(--text-soft);
+}
+
+/* --------------------------------------------------------------------
+   Auth pages (login / register)
+   -------------------------------------------------------------------- */
+.auth-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+  padding: 20px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 380px;
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+  padding: 36px 32px;
+  text-align: center;
+}
+
+.auth-card h1 {
+  font-size: 1.6rem;
+  margin-bottom: 4px;
+}
+
+.auth-sub {
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  margin-bottom: 26px;
+}
+
+.auth-card form {
+  text-align: left;
+}
+
+.auth-card button {
+  width: 100%;
+  margin-top: 6px;
+}
+
+.auth-footer {
+  margin-top: 18px;
+  font-size: 0.88rem;
+  color: var(--text-soft);
+}
+
+.auth-footer a {
+  color: var(--primary-dark);
+  font-weight: 600;
+  text-decoration: none;
+}
+.auth-footer a:hover { text-decoration: underline; }
+
+/* --------------------------------------------------------------------
+   Footer + error page
+   -------------------------------------------------------------------- */
+footer {
+  text-align: center;
+  color: var(--text-soft);
+  font-size: 0.8rem;
+  margin-top: 30px;
+  position: relative;
+  z-index: 1;
+}
+
+.error-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+/* --------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------- */
+@media (max-width: 480px) {
+  .overview-grid { flex-direction: column; }
+  .form-row { flex-direction: column; }
+  .habit-item { flex-direction: column; align-items: flex-start; }
+  .habit-actions { width: 100%; justify-content: flex-end; }
+  .weekly-name { flex-basis: 90px; }
+}
